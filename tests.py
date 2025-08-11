@@ -44,3 +44,24 @@ def test_admin_login_and_fail():
     assert response.status_code == 400
     assert "message" in response.json()
     assert "Credenciais invalidas" == response.json()["message"]
+
+
+def test_logout():
+    payload = {
+        "username": "admin",
+        "password": "admin"
+    }
+
+    response = requests.post(f'{BASE_URL}/login', json=payload)
+
+    print(response.headers)
+
+
+def test_create_a_meal():
+    payload = {
+        "username": "admin",
+        "password": "admin"
+    }
+    response = requests.post(f'{BASE_URL}/login', json=payload)
+
+    print(response.headers)

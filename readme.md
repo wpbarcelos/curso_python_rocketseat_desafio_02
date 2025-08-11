@@ -11,7 +11,7 @@ db.session.commit();
 
 ```(sh)
 import bcrypt
-user = User(username='admin', role='admin', password= bcrypt.hashpw(str.encode('admin'), bcrypt.gensalt())).decode('utf-8')
+user = User(username='admin', role='admin', password= bcrypt.hashpw(str.encode('admin'), bcrypt.gensalt()).decode('utf-8'))
 db.session.add(user)
 db.session.commit()
 ```
